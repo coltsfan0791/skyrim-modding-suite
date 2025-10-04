@@ -1,0 +1,5 @@
+# Nexus API Configuration Template
+# Get your API key from: https://www.nexusmods.com/users/myaccount?tab=api
+
+API_KEY=YOUR_NEXUS_API_KEY_HERE
+NEXUS_USER_AGENT=SkyrimModManager/1.0

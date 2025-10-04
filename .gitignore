@@ -1,0 +1,9 @@
+.nexus_config
+Archives/
+*.7z
+*.zip
+Extracted/
+Temp/
+Logs/
+*.log
+MOD_QUEUE.json
