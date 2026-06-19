@@ -4,10 +4,15 @@
 # Cleans and organizes the workspace without deleting mods or game files
 # Safe to run - preserves all Data/, game files, and installed mods
 
+param(
+    # Path to your Skyrim Special Edition install folder
+    [string]$WorkspaceRoot = "D:\SteamLibrary\steamapps\common\Skyrim Special Edition"
+)
+
 Write-Host "=== SKYRIM WORKSPACE CLEANUP & ORGANIZATION ===" -ForegroundColor Cyan
 Write-Host ""
 
-$workspaceRoot = "D:\SteamLibrary\steamapps\common\Skyrim Special Edition"
+$workspaceRoot = $WorkspaceRoot
 $modInstallPath = Join-Path $workspaceRoot "ModInstallation"
 
 # ========================================

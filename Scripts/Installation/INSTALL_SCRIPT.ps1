@@ -12,7 +12,8 @@ param(
 Write-Host "=== WILDCAT INSTALLATION SCRIPT ===" -ForegroundColor Green
 
 # Paths
-$ExtractPath = ".\ModInstallation\Extracted\Working"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$ExtractPath = Join-Path $RepoRoot "Extracted\Working"
 $DataPath = ".\Data"
 $GameRoot = (Resolve-Path ".").Path
 

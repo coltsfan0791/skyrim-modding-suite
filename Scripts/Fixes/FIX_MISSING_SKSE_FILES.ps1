@@ -2,10 +2,14 @@
 Write-Host "Fixing missing SKSE critical files..." -ForegroundColor Cyan
 Write-Host ""
 
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$ArchiveDir = Join-Path $RepoRoot "Archives"
+if (-not (Test-Path $ArchiveDir)) { New-Item -ItemType Directory -Path $ArchiveDir -Force | Out-Null }
+
 # First, download fresh SKSE 2.2.6 for AE
 Write-Host "1️⃣  Downloading SKSE 2.2.6 for Anniversary Edition..." -ForegroundColor Yellow
 $skseUrl = "https://skse.silverlock.org/beta/skse64_2_02_06.7z"
-$sksePath = ".\ModInstallation\Archives\skse64_2_02_06.7z"
+$sksePath = Join-Path $ArchiveDir "skse64_2_02_06.7z"
 
 try {
     Invoke-WebRequest -Uri $skseUrl -OutFile $sksePath -UseBasicParsing
@@ -22,7 +26,7 @@ try {
 # Extract SKSE
 Write-Host ""
 Write-Host "2️⃣  Extracting SKSE files..." -ForegroundColor Yellow
-$extractPath = ".\ModInstallation\Temp\SKSE"
+$extractPath = Join-Path $RepoRoot "Temp\SKSE"
 
 try {
     & "C:\Program Files\7-Zip\7z.exe" x "$sksePath" -o"$extractPath" -y | Out-Null
@@ -63,15 +67,11 @@ $addressLibUrl = "https://www.nexusmods.com/Core/Libs/Common/Widgets/DownloadPop
 Write-Host "   Using NEXUS_DOWNLOADER to get Address Library..." -ForegroundColor Gray
 
 # Use our existing downloader
-$downloadCmd = @"
-& ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/32444" -OutputPath ".\ModInstallation\Archives"
-"@
-
-Invoke-Expression $downloadCmd
+& (Join-Path $RepoRoot "Scripts\Utilities\NEXUS_DOWNLOADER.ps1") -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/32444"
 
 # Find the downloaded file
 Start-Sleep -Seconds 3
-$addressLibFile = Get-ChildItem ".\ModInstallation\Archives" -Filter "*Address*" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$addressLibFile = Get-ChildItem $ArchiveDir -Filter "*Address*" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
 if ($addressLibFile) {
     Write-Host "   ✅ Downloaded: $($addressLibFile.Name)" -ForegroundColor Green
@@ -80,7 +80,7 @@ if ($addressLibFile) {
     Write-Host "5️⃣  Installing Address Library..." -ForegroundColor Yellow
 
     # Install it
-    & ".\ModInstallation\INSTALL_SCRIPT.ps1" -ArchivePath $addressLibFile.FullName
+    & (Join-Path $RepoRoot "Scripts\Installation\INSTALL_SCRIPT.ps1") -ModArchivePath $addressLibFile.FullName
 
     Write-Host "   ✅ Address Library installed!" -ForegroundColor Green
 } else {

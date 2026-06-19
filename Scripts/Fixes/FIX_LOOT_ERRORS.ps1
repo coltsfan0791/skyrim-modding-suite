@@ -1,6 +1,9 @@
 # Fix Critical LOOT Errors - Mod Conflicts and Missing Dependencies
 # Based on LOOT analysis showing incompatibilities
 
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$NexusDownloader = Join-Path $RepoRoot "Scripts\Utilities\NEXUS_DOWNLOADER.ps1"
+
 Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Red
 Write-Host "║          FIXING CRITICAL MOD CONFLICTS                     ║" -ForegroundColor Red
 Write-Host "╚════════════════════════════════════════════════════════════╝" -ForegroundColor Red
@@ -68,12 +71,12 @@ Write-Host ""
 
 Write-Host "   • SunHelmSurvival.esp requires powerofthree's Papyrus Extender" -ForegroundColor Yellow
 Write-Host "     Installing Papyrus Extender..." -ForegroundColor Cyan
-& ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/22854"
+& $NexusDownloader -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/22854"
 
 Write-Host ""
 Write-Host "   • EWM_SunhelmSurvivalSE.esp requires Easy Wheelmenu" -ForegroundColor Yellow
 Write-Host "     Installing SkyUI and Easy Wheelmenu..." -ForegroundColor Cyan
-& ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/12604"
+& $NexusDownloader -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/12604"
 
 Write-Host ""
 
@@ -92,7 +95,7 @@ Write-Host ""
 # Issue 6: Ordinator needs Bug Fixes SSE
 Write-Host "6️⃣  RECOMMENDED: Bug Fixes SSE for Ordinator" -ForegroundColor Yellow
 Write-Host "   Installing Bug Fixes SSE..." -ForegroundColor Cyan
-& ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/33261"
+& $NexusDownloader -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/33261"
 
 Write-Host ""
 Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Green

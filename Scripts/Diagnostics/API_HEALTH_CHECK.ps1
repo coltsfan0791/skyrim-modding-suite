@@ -4,9 +4,10 @@ param(
 )
 
 # Load API configuration
-$ConfigPath = ".\ModInstallation\.nexus_config"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$ConfigPath = Join-Path $RepoRoot "Config\.nexus_config"
 if (-not (Test-Path $ConfigPath)) {
-    Write-Error "Nexus API configuration not found at $ConfigPath"
+    Write-Error "Nexus API configuration not found at $ConfigPath. Copy Config\.nexus_config.template to Config\.nexus_config and add your API key."
     exit 1
 }
 
@@ -183,5 +184,6 @@ $Results = @{
     Conflicts = $ConflictingWater.Name
 }
 
-$Results | ConvertTo-Json -Depth 3 | Out-File ".\ModInstallation\HEALTH_CHECK_RESULTS.json" -Encoding UTF8
-Write-Host "`nResults saved to ModInstallation\HEALTH_CHECK_RESULTS.json" -ForegroundColor Green
+$ResultsPath = Join-Path $RepoRoot "HEALTH_CHECK_RESULTS.json"
+$Results | ConvertTo-Json -Depth 3 | Out-File $ResultsPath -Encoding UTF8
+Write-Host "`nResults saved to $ResultsPath" -ForegroundColor Green
