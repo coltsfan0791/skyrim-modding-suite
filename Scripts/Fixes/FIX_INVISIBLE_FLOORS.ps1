@@ -171,7 +171,7 @@ Write-Host ""
 
 Write-Host "STEP 3: Install SMIM if not already installed" -ForegroundColor Cyan
 Write-Host "  Command: " -ForegroundColor White
-Write-Host '  & ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/659"' -ForegroundColor Gray
+Write-Host '  & ".\Scripts\Utilities\NEXUS_DOWNLOADER.ps1" -ModUrl "https://www.nexusmods.com/skyrimspecialedition/mods/659"' -ForegroundColor Gray
 Write-Host ""
 
 Write-Host "STEP 4: Launch Skyrim again" -ForegroundColor Cyan

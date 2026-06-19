@@ -7,3 +7,8 @@ Temp/
 Logs/
 *.log
 MOD_QUEUE.json
+
+# Generated script outputs
+LOOKUP_RESULTS.json
+HEALTH_CHECK_RESULTS.json
+*_REPORT_*.txt

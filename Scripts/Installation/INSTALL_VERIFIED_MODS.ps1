@@ -2,6 +2,7 @@
 # Only using mod IDs that are confirmed to work correctly
 
 $ErrorActionPreference = "Continue"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "║   VERIFIED WORKING MODS INSTALLATION                       ║" -ForegroundColor Cyan
@@ -92,14 +93,14 @@ foreach ($mod in $verifiedMods) {
 
     try {
         # Check if already downloaded
-        $archiveExists = Get-ChildItem -Path ".\ModInstallation\Archives" -Filter "*-$($mod.ModId)-*" -File -ErrorAction SilentlyContinue
+        $archiveExists = Get-ChildItem -Path (Join-Path $RepoRoot "Archives") -Filter "*-$($mod.ModId)-*" -File -ErrorAction SilentlyContinue
         if ($archiveExists) {
             Write-Host "    ⏭️  Already downloaded`n" -ForegroundColor Yellow
             $skippedCount++
             continue
         }
 
-        & ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModId $mod.ModId
+        & (Join-Path $RepoRoot "Scripts\Utilities\NEXUS_DOWNLOADER.ps1") -ModId $mod.ModId
 
         $successCount++
         $installed += $mod.Name
@@ -160,7 +161,7 @@ Write-Host "   5. Launch and configure MCM settings" -ForegroundColor White
 Write-Host ""
 
 # Save report
-$reportPath = ".\ModInstallation\VERIFIED_MODS_REPORT_$(Get-Date -Format 'yyyy-MM-dd_HHmmss').txt"
+$reportPath = Join-Path $RepoRoot "VERIFIED_MODS_REPORT_$(Get-Date -Format 'yyyy-MM-dd_HHmmss').txt"
 @"
 VERIFIED MODS INSTALLATION REPORT
 Generated: $(Get-Date)

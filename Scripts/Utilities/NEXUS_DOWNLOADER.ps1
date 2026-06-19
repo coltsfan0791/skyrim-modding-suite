@@ -18,10 +18,13 @@ param(
     [string]$GameDomainOverride
 )
 
+# Resolve repository root (this script lives in <root>\Scripts\Utilities)
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+
 # Load API configuration
-$ConfigPath = ".\ModInstallation\.nexus_config"
+$ConfigPath = Join-Path $RepoRoot "Config\.nexus_config"
 if (-not (Test-Path $ConfigPath)) {
-    Write-Error "Nexus API configuration not found!"
+    Write-Error "Nexus API configuration not found at $ConfigPath. Copy Config\.nexus_config.template to Config\.nexus_config and add your API key."
     exit 1
 }
 
@@ -132,7 +135,9 @@ try {
     if ([string]::IsNullOrWhiteSpace($ext)) { $ext = ".zip" }
     $safeName = $ModName -replace "[\\\/]", "_" -replace "[:*?]", "_" -replace '["|<>|]', "_" -replace " ", "_"
     $FileName = "$safeName-$ModId-$FileId$ext"
-    $DownloadPath = ".\ModInstallation\Archives\$FileName"
+    $ArchiveDir = Join-Path $RepoRoot "Archives"
+    if (-not (Test-Path $ArchiveDir)) { New-Item -ItemType Directory -Path $ArchiveDir -Force | Out-Null }
+    $DownloadPath = Join-Path $ArchiveDir $FileName
 
     Write-Host "Downloading mod to: $DownloadPath" -ForegroundColor Yellow
     Invoke-WebRequest -Uri $DownloadLink -OutFile $DownloadPath -Headers $Headers
@@ -142,7 +147,7 @@ try {
 
     # Auto-extract and install (updated path after workspace reorganization)
     Write-Host "Extracting and installing..." -ForegroundColor Yellow
-    & ".\ModInstallation\Scripts\Installation\INSTALL_SCRIPT.ps1" -ModArchivePath $DownloadPath
+    & (Join-Path $RepoRoot "Scripts\Installation\INSTALL_SCRIPT.ps1") -ModArchivePath $DownloadPath
 
 } catch {
     Write-Error "Failed to download mod: $($_.Exception.Message)"

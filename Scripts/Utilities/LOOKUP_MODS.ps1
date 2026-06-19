@@ -1,7 +1,8 @@
 # Nexus Mod Lookup Script - finds correct mod IDs via search API
-$ConfigPath = ".\ModInstallation\.nexus_config"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$ConfigPath = Join-Path $RepoRoot "Config\.nexus_config"
 if (-not (Test-Path $ConfigPath)) {
-    Write-Error "Nexus API configuration not found!"
+    Write-Error "Nexus API configuration not found at $ConfigPath. Copy Config\.nexus_config.template to Config\.nexus_config and add your API key."
     exit 1
 }
 
@@ -66,5 +67,6 @@ Write-Host "`nSearch Results:" -ForegroundColor Cyan
 $results | Format-Table SearchTerm, Name, ModId, Downloads -AutoSize
 
 # Export results
-$results | ConvertTo-Json -Depth 2 | Out-File ".\ModInstallation\LOOKUP_RESULTS.json" -Encoding UTF8
-Write-Host "Results saved to ModInstallation\LOOKUP_RESULTS.json" -ForegroundColor Green
+$ResultsPath = Join-Path $RepoRoot "LOOKUP_RESULTS.json"
+$results | ConvertTo-Json -Depth 2 | Out-File $ResultsPath -Encoding UTF8
+Write-Host "Results saved to $ResultsPath" -ForegroundColor Green

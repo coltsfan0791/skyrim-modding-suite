@@ -2,6 +2,7 @@
 # Installing all confirmed-working popular mods across all categories
 
 $ErrorActionPreference = "Continue"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "║   COMPREHENSIVE SKYRIM AE MOD SUITE INSTALLATION           ║" -ForegroundColor Cyan
@@ -98,7 +99,7 @@ foreach ($mod in $modSuite) {
 
     try {
         # Check if already installed (basic check)
-        $archiveExists = Get-ChildItem -Path ".\ModInstallation\Archives" -Filter "*$($mod.ModId)*" -File -ErrorAction SilentlyContinue
+        $archiveExists = Get-ChildItem -Path (Join-Path $RepoRoot "Archives") -Filter "*$($mod.ModId)*" -File -ErrorAction SilentlyContinue
         if ($archiveExists) {
             Write-Host "    ⏭️  Already downloaded, skipping..." -ForegroundColor Yellow
             $skippedCount++
@@ -110,7 +111,7 @@ foreach ($mod in $modSuite) {
             ModId = [int]$mod.ModId
         }
 
-        & ".\ModInstallation\NEXUS_DOWNLOADER.ps1" @dlParams
+        & (Join-Path $RepoRoot "Scripts\Utilities\NEXUS_DOWNLOADER.ps1") @dlParams
 
         $successCount++
         $installed += $mod.Name
@@ -179,7 +180,7 @@ Write-Host "🏆 CONGRATULATIONS! Your Skyrim is now a FULLY MODDED MASTERPIECE!
 Write-Host ""
 
 # Save installation report
-$reportPath = ".\ModInstallation\COMPREHENSIVE_INSTALL_REPORT_$(Get-Date -Format 'yyyy-MM-dd_HHmmss').txt"
+$reportPath = Join-Path $RepoRoot "COMPREHENSIVE_INSTALL_REPORT_$(Get-Date -Format 'yyyy-MM-dd_HHmmss').txt"
 $report = @"
 COMPREHENSIVE MOD SUITE INSTALLATION REPORT
 Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')

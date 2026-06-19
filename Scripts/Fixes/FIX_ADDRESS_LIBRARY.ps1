@@ -1,6 +1,8 @@
 # Address Library Version Fix for Skyrim AE 1.6.1170
 # Fixes the "Identifier not found" error with SKSE plugins
 
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+
 Write-Host "╔════════════════════════════════════════════════════════════╗" -ForegroundColor Red
 Write-Host "║    ADDRESS LIBRARY VERSION MISMATCH - FIXING NOW           ║" -ForegroundColor Red
 Write-Host "╚════════════════════════════════════════════════════════════╝" -ForegroundColor Red
@@ -78,19 +80,19 @@ try {
   # Try to download the correct Address Library
   Write-Host "Downloading Address Library for AE 1.6.1170..." -ForegroundColor Yellow
 
-  & ".\ModInstallation\NEXUS_DOWNLOADER.ps1" -ModId 32444
+  & (Join-Path $RepoRoot "Scripts\Utilities\NEXUS_DOWNLOADER.ps1") -ModId 32444
 
   Write-Host "✅ Download complete!" -ForegroundColor Green
   Write-Host "   Installing Address Library..." -ForegroundColor Yellow
 
   # Find the downloaded file
-  $downloaded = Get-ChildItem ".\ModInstallation\Archives" -Filter "*32444*" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $downloaded = Get-ChildItem (Join-Path $RepoRoot "Archives") -Filter "*32444*" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
   if ($downloaded) {
     Write-Host "   Found: $($downloaded.Name)" -ForegroundColor Cyan
 
     # Install it
-    & ".\ModInstallation\INSTALL_SCRIPT.ps1" -ModArchivePath $downloaded.FullName
+    & (Join-Path $RepoRoot "Scripts\Installation\INSTALL_SCRIPT.ps1") -ModArchivePath $downloaded.FullName
 
     Write-Host "✅ Address Library reinstalled!" -ForegroundColor Green
     Write-Host ""
